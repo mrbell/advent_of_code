@@ -9,15 +9,18 @@ def parse_ids(id_list: List[str]) -> List[int]:
 
 
 def identify_ids(id_list: List[int], most_common=True) -> int:
+    """
+    most_common: If True, return the product of the 3 most common
+    ids in the `id_list`. Otherwise return the product of the 3 
+    least common ids.
+    """
 
     register = defaultdict(int)
 
     for n in id_list:
         register[n] += 1
 
-    kv_pairs = []
-    for k in register:
-        kv_pairs.append((k, register[k]))
+    kv_pairs = [(k, register[k]) for k in register]
 
     kv_pairs = sorted(kv_pairs, reverse=most_common, key=lambda x: x[1])
 
@@ -30,13 +33,11 @@ def identify_ids(id_list: List[int], most_common=True) -> int:
 
 def part1(puzzle_input: List[str]) -> int:
     num_list = parse_ids(puzzle_input)
-
     return identify_ids(num_list, True)
 
 
 def part2(puzzle_input: str) -> int:
     num_list = parse_ids(puzzle_input)
-
     return identify_ids(num_list, False)
 
 
