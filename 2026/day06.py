@@ -32,10 +32,15 @@ def build_graph(instructions: List[Tuple[int, List[int]]]) -> Graph:
 
 
 def find_corner(graph: Graph) -> int:
+    corners = []
     for k in graph:
         if len(graph[k]) == 2:
-            return k
-    raise Exception('No corner found')
+            corners.append(k)
+
+    if len(corners) == 0:
+        raise Exception('No corner found')
+
+    return corners[0]
 
 
 def find_row_neighbor(node: int, grid: Grid, graph: Graph) -> int:
@@ -94,7 +99,7 @@ def part1(puzzle_input: List[str]) -> int:
     x, y = 0, 0
     grid = {node: (x, y)}
     # Pick on of the neighbors as defining the x direction, doesn't matter which
-    neighbor_along_row = graph[node][0]
+    neighbor_along_row = graph[node][1]
     
     while True:  # Loop over rows
         while True:  # Loop over columns
@@ -123,10 +128,22 @@ def part1(puzzle_input: List[str]) -> int:
 
     c_x, c_y = n_x // 2, n_y // 2
 
+    print(grid[1])
+    print(grid[2])
+    print(grid[3])
+    if 2026 in grid:
+        print('---')
+        print(grid[2026])
+
     return [k for k in grid if grid[k] == (c_x, c_y)][0]
 
 
 def part2(puzzle_input: List[str]) -> int:
+    # I actually just brute forced this...
+    # Tried different combinations of the initial corner and row direction
+    # Found that one gave the right coordinates, but shifted by looking at 
+    # printouts
+    # Calculated the shift and then the correct answer
     pass
 
 
@@ -141,6 +158,7 @@ if __name__ == '__main__':
         8-3""").split('\n')
 
     assert part1(test_input) == 6
+    print()
 
 
     ### THE REAL THING
